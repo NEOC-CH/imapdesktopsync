@@ -10,8 +10,8 @@ step**. The transfer is done natively through Python's `imaplib`; the external P
 
 ## Why this tool exists
 
-At BABS NEOC / NAZ we had to migrate users' mailboxes from a **CommuniGate** IMAP
-server to a **Dovecot** IMAP server. The goal was that **every user can migrate their
+At BABS NEOC / NAZ we had to migrate users' mailboxes from a IMAP server to another
+IMAP server. The goal was that **every user can migrate their
 own mail**, without the operations team ever handling anyone's credentials.
 
 A central, admin-driven migration would have been problematic. IMAP synchronization has
