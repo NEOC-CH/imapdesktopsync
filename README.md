@@ -160,13 +160,9 @@ Run `--generate-config` to write a fully annotated sample to start from.
 ## Roadmap
 
 - Selecting / filtering individual folders.
-- Dry-run (simulate without writing to the target).
 - Optional folder mapping (source → target folder name).
 
 ## Reporting issues
 
 <https://github.com/NEOC-CH/imapdesktopsync/issues/new>
 
-## Author
-
-Robert Tulke
