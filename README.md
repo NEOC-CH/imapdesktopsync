@@ -135,10 +135,25 @@ path = ~/imapsync
 level = info
 ```
 
-> The sections `[old]` / `[new]` are still accepted as a backward-compatibility
-> fallback for the account sections.
+The config file is **optional** — if `~/.imapsync.conf` does not exist, the application
+starts with the built-in defaults (see *Deployment*). Run `--generate-config` to write a
+fully annotated sample to start from.
 
-Run `--generate-config` to write a fully annotated sample to start from.
+## Deployment
+
+The tool is a **single self-contained script** — you can hand `desktopimapsync.py` to
+your users as-is. Two things make that convenient:
+
+- **Hardcoded defaults.** The connection defaults live as module-level constants near
+  the top of the script: `DEFAULT_OLD_HOST` / `DEFAULT_OLD_PORT` / `DEFAULT_OLD_USE_SSL`
+  (source) and `DEFAULT_NEW_HOST` / `DEFAULT_NEW_PORT` / `DEFAULT_NEW_USE_SSL` (target).
+  Point them at your servers, distribute the script, and every user already has the
+  correct source/target pre-filled — they only enter their own credentials. A
+  `~/.imapsync.conf` is **not required** for this.
+- **Embedded icon.** The application icon is a base64-encoded PNG stored directly in the
+  script (`APP_ICON_PNG_B64`). This is intentional — it keeps the program a single file
+  with no external assets, so don't be surprised to find a large base64 block near the
+  top of the source. Set it to empty to load an icon file from next to the script instead.
 
 ## Passwords & security
 
@@ -160,9 +175,9 @@ Run `--generate-config` to write a fully annotated sample to start from.
 ## Roadmap
 
 - Selecting / filtering individual folders.
+- Dry-run (simulate without writing to the target).
 - Optional folder mapping (source → target folder name).
 
 ## Reporting issues
 
 <https://github.com/NEOC-CH/imapdesktopsync/issues/new>
-
